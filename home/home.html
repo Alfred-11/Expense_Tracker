@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Expense | Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../shared/css/variables.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <!-- Sticky Top Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="home.html" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            <path d="M21 12H16a2 2 0 0 0 0 4h5v-4Z" />
+          </svg>
+        </span>
+        <span class="brand-name">Expense Tracker</span>
+      </a>
+
+      <div class="nav-right">
+        <a href="../dashboard/dashboard.html" class="nav-dashboard-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="user-pill" title="Logged in user">
+          <span class="user-avatar" id="userAvatar" aria-hidden="true">U</span>
+          <div class="user-meta">
+            <span class="user-name" id="navUsername">Loading...</span>
+            <span class="user-gmail" id="navGmail"></span>
+          </div>
+        </div>
+
+        <button type="button" id="logoutBtn" class="logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Page Add Expense Interface -->
+  <main class="container home-main">
+    <section class="expense-hero" aria-label="Add a new expense">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <span class="eyebrow" id="todayBadge">Quick Expense Entry</span>
+          <h1 id="welcomeHeading">Add Expense</h1>
+          <p class="hero-subtitle">
+            Record your spending in seconds. All entries are securely saved to your MongoDB account.
+          </p>
+        </div>
+
+        <a href="../dashboard/dashboard.html" class="view-dashboard-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>View Dashboard</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="entry-card">
+        <div id="formAlert" class="inline-alert" role="status" aria-live="polite" hidden></div>
+
+        <form id="expenseForm" class="expense-form" novalidate>
+          <!-- Primary Row: Amount & Category -->
+          <div class="form-grid form-grid--primary">
+            <!-- Expense Amount -->
+            <div class="field-group">
+              <label for="amount">Expense Amount</label>
+              <div class="input-wrapper amount-wrapper">
+                <span class="currency-prefix" aria-hidden="true">&#8377;</span>
+                <input
+                  type="number"
+                  id="amount"
+                  name="amount"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0.01"
+                  inputmode="decimal"
+                  required
+                  autofocus
+                />
+              </div>
+              <p class="error-text" id="amountError"></p>
+            </div>
+
+            <!-- Category Dropdown (Spinner) -->
+            <div class="field-group">
+              <label for="category">Category</label>
+              <div class="select-wrapper">
+                <select id="category" name="category" required>
+                  <option value="" disabled selected>Select a category</option>
+                  <optgroup label="Default Categories">
+                    <option value="Transfers">Transfers</option>
+                    <option value="Groceries & Essentials">Groceries &amp; Essentials</option>
+                    <option value="Health & Wellness">Health &amp; Wellness</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Food & Dining">Food &amp; Dining</option>
+                    <option value="Shopping & Lifestyle">Shopping &amp; Lifestyle</option>
+                    <option value="Fuel">Fuel</option>
+                    <option value="Bills & Utilities">Bills &amp; Utilities</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Miscellaneous">Miscellaneous</option>
+                  </optgroup>
+                  <optgroup label="Custom Categories" id="customCategoryGroup" hidden></optgroup>
+                  <option value="__ADD_CUSTOM__">+ Add custom category...</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </div>
+              <p class="error-text" id="categoryError"></p>
+            </div>
+          </div>
+
+          <!-- Inline Custom Category Creator -->
+          <div class="custom-category-box" id="customCategoryBox" hidden>
+            <label for="customCategoryInput">New Custom Category</label>
+            <div class="custom-category-row">
+              <input
+                type="text"
+                id="customCategoryInput"
+                placeholder="e.g. Subscriptions, Pets, Gifts"
+                maxlength="60"
+              />
+              <button type="button" id="addCustomCategoryBtn" class="btn-secondary">Add</button>
+              <button type="button" id="cancelCustomCategoryBtn" class="btn-ghost">Cancel</button>
+            </div>
+            <p class="error-text" id="customCategoryError"></p>
+          </div>
+
+          <!-- Secondary Row: Optional Date & Time + Optional Note -->
+          <div class="form-grid">
+            <div class="field-group">
+              <div class="label-row">
+                <label for="expenseDate">
+                  Date &amp; Time <span class="optional-tag">(Optional)</span>
+                </label>
+                <button type="button" id="setNowBtn" class="text-btn">Set to Now</button>
+              </div>
+              <input
+                type="datetime-local"
+                id="expenseDate"
+                name="expenseDate"
+                class="plain-input"
+              />
+              <p class="error-text" id="dateError"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="note">
+                Note <span class="optional-tag">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                id="note"
+                name="note"
+                class="plain-input"
+                placeholder="e.g. Lunch with colleagues"
+                maxlength="120"
+              />
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="submit" id="addExpenseBtn" class="submit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Add Expense</span>
+            </button>
+
+            <a href="../dashboard/dashboard.html" class="secondary-action-btn">
+              <span>Go to Expense Dashboard</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../shared/js/constants.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

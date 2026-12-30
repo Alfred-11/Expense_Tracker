@@ -1,0 +1,28 @@
+/* ================================
+   Expense Tracker - Shared Design Tokens
+   ================================ */
+
+:root {
+  --bg-page: #f1f5f9;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: rgba(15, 118, 110, 0.14);
+  --brand-dark-1: #042f2e;
+  --brand-dark-2: #0f766e;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --success: #047857;
+  --success-bg: #ecfdf5;
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow-nav: 0 1px 0 var(--border-light);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

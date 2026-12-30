@@ -1,0 +1,91 @@
+/* ================================
+   Expense Tracker - Register Extras
+   Extends login.css without modifying it
+   ================================ */
+
+.form-panel--register {
+  padding: 38px 44px;
+}
+
+.form-panel--register .form-header {
+  margin-bottom: 20px;
+}
+
+.form-panel--register .login-form {
+  gap: 14px;
+}
+
+.form-panel--register .signup-prompt {
+  margin-top: 18px;
+}
+
+/* Password strength meter */
+.strength-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.strength-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-light);
+  overflow: hidden;
+}
+
+.strength-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: transparent;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.strength-bar.weak {
+  width: 33%;
+  background: #ef4444;
+}
+
+.strength-bar.medium {
+  width: 66%;
+  background: #f59e0b;
+}
+
+.strength-bar.strong {
+  width: 100%;
+  background: #10b981;
+}
+
+.strength-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  min-width: 50px;
+  text-align: right;
+}
+
+.strength-label.weak {
+  color: #dc2626;
+}
+
+.strength-label.medium {
+  color: #d97706;
+}
+
+.strength-label.strong {
+  color: #059669;
+}
+
+@media (max-width: 820px) {
+  .form-panel--register {
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-panel--register {
+    padding: 26px 22px;
+  }
+}
