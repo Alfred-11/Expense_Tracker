@@ -26,3 +26,284 @@
   --shadow-nav: 0 1px 0 var(--border-light);
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
+
+/* ================================
+   Dark Mode Theme Tokens & Overrides
+   ================================ */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0b1120;
+  --surface: #111827;
+  --surface-muted: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-subtle: #94a3b8;
+  --border: #475569;
+  --border-light: #243044;
+  --primary: #0f766e;
+  --primary-hover: #0d9488;
+  --primary-soft: rgba(45, 212, 191, 0.2);
+  --accent-text: #2dd4bf;
+  --brand-dark-1: #042f2e;
+  --brand-dark-2: #0f766e;
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --shadow-card: 0 24px 55px -24px rgba(0, 0, 0, 0.65), 0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  --shadow-nav: 0 1px 0 rgba(51, 65, 85, 0.7);
+}
+
+/* ---------- Shared Theme Toggle Button ---------- */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border-light);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.theme-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--border);
+  color: var(--text-main);
+  background: var(--surface-muted);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+.theme-toggle-btn .icon-moon {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle-btn .icon-sun {
+  display: block;
+  color: #fbbf24;
+}
+
+:root[data-theme="dark"] .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+.theme-toggle-btn--floating {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 5;
+  height: 34px;
+  padding: 0 11px;
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+/* ---------- Dark Mode Component Overrides ---------- */
+:root[data-theme="dark"] body {
+  color: var(--text-main);
+  background-color: var(--bg-page);
+}
+
+:root[data-theme="dark"] .navbar {
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: var(--shadow-nav);
+}
+
+:root[data-theme="dark"] .entry-card,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .state-card {
+  background: var(--surface);
+  border-color: var(--border-light);
+}
+
+:root[data-theme="dark"] .nav-dashboard-link {
+  color: #a5b4fc;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16) 0%, rgba(20, 184, 166, 0.14) 100%);
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+:root[data-theme="dark"] .nav-dashboard-link:hover {
+  color: #c7d2fe;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.26) 0%, rgba(20, 184, 166, 0.22) 100%);
+  border-color: rgba(165, 180, 252, 0.5);
+}
+
+:root[data-theme="dark"] .nav-history-link {
+  color: #5eead4;
+  background: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+:root[data-theme="dark"] .nav-history-link:hover {
+  background: rgba(45, 212, 191, 0.2);
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .currency-prefix,
+:root[data-theme="dark"] .text-btn,
+:root[data-theme="dark"] .text-link {
+  color: var(--accent-text);
+}
+
+:root[data-theme="dark"] .text-btn:hover,
+:root[data-theme="dark"] .text-link:hover {
+  color: #5eead4;
+}
+
+:root[data-theme="dark"] .month-badge {
+  color: #5eead4;
+  background: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+:root[data-theme="dark"] .secondary-action-btn:hover,
+:root[data-theme="dark"] .back-add-btn:hover {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+  background: rgba(45, 212, 191, 0.1);
+}
+
+:root[data-theme="dark"] .empty-icon {
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--accent-text);
+}
+
+:root[data-theme="dark"] .custom-category-box {
+  border-color: rgba(45, 212, 191, 0.4);
+}
+
+:root[data-theme="dark"] .inline-alert.success,
+:root[data-theme="dark"] .status-message.success {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+:root[data-theme="dark"] .inline-alert.error,
+:root[data-theme="dark"] .status-message.error {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+:root[data-theme="dark"] .logout-btn:hover {
+  border-color: rgba(248, 113, 113, 0.45);
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+:root[data-theme="dark"] .is-invalid:focus,
+:root[data-theme="dark"] .input-wrapper input.is-invalid:focus {
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.2) !important;
+}
+
+:root[data-theme="dark"] .input-wrapper input::placeholder,
+:root[data-theme="dark"] .plain-input::placeholder,
+:root[data-theme="dark"] .custom-category-row input::placeholder {
+  color: #64748b;
+}
+
+:root[data-theme="dark"] .toggle-password:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .strength-label.weak {
+  color: #f87171;
+}
+
+:root[data-theme="dark"] .strength-label.medium {
+  color: #fbbf24;
+}
+
+:root[data-theme="dark"] .strength-label.strong {
+  color: #34d399;
+}
+
+:root[data-theme="dark"] .scope-toggle {
+  background: #1e293b;
+}
+
+:root[data-theme="dark"] .scope-btn {
+  color: #94a3b8;
+}
+
+:root[data-theme="dark"] .scope-btn:hover {
+  color: #f1f5f9;
+}
+
+:root[data-theme="dark"] .scope-btn.is-active {
+  background: #0f172a;
+  color: #f1f5f9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .scope-total {
+  color: #cbd5e1;
+}
+
+:root[data-theme="dark"] .breakdown-row:hover {
+  background: rgba(30, 41, 59, 0.72);
+}
+
+:root[data-theme="dark"] .breakdown-icon-box {
+  background: #1e293b;
+  border-color: rgba(71, 85, 105, 0.55);
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="dark"] .breakdown-name,
+:root[data-theme="dark"] .breakdown-amount,
+:root[data-theme="dark"] .state-card h3 {
+  color: var(--text-main);
+}
+
+:root[data-theme="dark"] .state-card p {
+  color: var(--text-subtle);
+}
+
+:root[data-theme="dark"] .delete-btn {
+  color: #64748b;
+}
+
+:root[data-theme="dark"] .toast {
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 640px) {
+  .theme-toggle-btn .theme-toggle-label {
+    display: none;
+  }
+
+  .theme-toggle-btn {
+    padding: 0 10px;
+  }
+
+  .theme-toggle-btn--floating {
+    top: 22px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+}

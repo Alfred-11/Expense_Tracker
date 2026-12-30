@@ -249,6 +249,7 @@ body {
 
 /* ---------- Right Form Panel ---------- */
 .form-panel {
+  position: relative;
   padding: 48px 44px;
   display: flex;
   flex-direction: column;
