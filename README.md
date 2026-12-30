@@ -1,2 +1,3 @@
 # Expense_Tracker
 Expense Tracker is a web application that helps users record, categorize, and monitor daily expenses. It features secure authentication, customizable categories, date and time selection, and an interactive dashboard, with MongoDB for data storage
+Expense Tracker is a web-based application designed to help users record, categorize, and monitor their daily expenses. It features secure user authentication, customizable expense categories, date and time selection, and an interactive dashboard for tracking spending patterns. The application uses MongoDB to store and manage user-specific financial data.
