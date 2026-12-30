@@ -360,6 +360,13 @@ async function initDashboard() {
     if (expRes.ok && expData.success) {
       allExpenses = expData.expenses || [];
       renderFilterOptions(expData.customCategories || []);
+      const requestedCategory = new URLSearchParams(window.location.search).get("category");
+      if (
+        requestedCategory &&
+        Array.from(filterCategory.options).some((opt) => opt.value === requestedCategory)
+      ) {
+        filterCategory.value = requestedCategory;
+      }
       renderSummary(expData.summary);
       renderExpenses();
     } else {
