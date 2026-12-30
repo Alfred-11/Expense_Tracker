@@ -46,6 +46,7 @@ app.get(["/login", "/login.html"], (_req, res) => res.redirect("/login/login.htm
 app.get(["/register", "/register.html"], (_req, res) => res.redirect("/register/register.html"));
 app.get(["/home", "/home.html"], (_req, res) => res.redirect("/home/home.html"));
 app.get(["/dashboard", "/dashboard.html"], (_req, res) => res.redirect("/dashboard/dashboard.html"));
+app.get(["/spending", "/spending.html"], (_req, res) => res.redirect("/spending/spending.html"));
 
 // Feature modules: Login & Register (public)
 app.get("/login/login.html", (_req, res) => res.sendFile(path.join(ROOT_DIR, "login", "login.html")));
@@ -64,6 +65,10 @@ app.get("/home/home.js", (_req, res) => res.sendFile(path.join(ROOT_DIR, "home",
 app.get("/dashboard/dashboard.html", requirePageAuth(path.join(ROOT_DIR, "dashboard", "dashboard.html")));
 app.get("/dashboard/dashboard.css", (_req, res) => res.sendFile(path.join(ROOT_DIR, "dashboard", "dashboard.css")));
 app.get("/dashboard/dashboard.js", (_req, res) => res.sendFile(path.join(ROOT_DIR, "dashboard", "dashboard.js")));
+
+app.get("/spending/spending.html", requirePageAuth(path.join(ROOT_DIR, "spending", "spending.html")));
+app.get("/spending/spending.css", (_req, res) => res.sendFile(path.join(ROOT_DIR, "spending", "spending.css")));
+app.get("/spending/spending.js", (_req, res) => res.sendFile(path.join(ROOT_DIR, "spending", "spending.js")));
 
 // Health endpoint
 app.get("/api/health", async (_req, res) => {

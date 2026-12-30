@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category Dashboard | Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../shared/css/variables.css" />
+  <link rel="stylesheet" href="spending.css" />
+</head>
+<body>
+  <!-- Clean Top Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="../home/home.html" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            <path d="M21 12H16a2 2 0 0 0 0 4h5v-4Z" />
+          </svg>
+        </span>
+        <span class="brand-name">Expense Tracker</span>
+      </a>
+
+      <div class="nav-right">
+        <a href="../home/home.html" class="nav-link nav-add-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Add Expense</span>
+        </a>
+
+        <a href="../dashboard/dashboard.html" class="nav-link nav-history-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Recent Expenses</span>
+        </a>
+
+        <div class="user-pill" title="Logged in user">
+          <span class="user-avatar" id="userAvatar" aria-hidden="true">U</span>
+          <div class="user-meta">
+            <span class="user-name" id="navUsername">Loading...</span>
+            <span class="user-gmail" id="navGmail"></span>
+          </div>
+        </div>
+
+        <button type="button" id="logoutBtn" class="logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Log Out</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dedicated Category Spending Page (Replicates Uploaded Reference Image) -->
+  <main class="spending-main">
+    <div class="spending-shell">
+      <div class="scope-bar">
+        <div class="scope-toggle" role="group" aria-label="Time range">
+          <button type="button" class="scope-btn is-active" data-scope="ALL" aria-pressed="true">
+            All Time
+          </button>
+          <button type="button" class="scope-btn" data-scope="MONTH" aria-pressed="false">
+            This Month
+          </button>
+        </div>
+
+        <span class="scope-total" id="scopeTotalLabel" aria-live="polite"></span>
+      </div>
+
+      <section
+        id="categoryBreakdownList"
+        class="breakdown-list"
+        aria-label="Spending by category"
+        aria-live="polite"
+      >
+        <div class="state-card">
+          <h3>Loading your categories...</h3>
+          <p>Fetching your expenses from MongoDB.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../shared/js/constants.js"></script>
+  <script src="../shared/js/categoryIcons.js"></script>
+  <script src="spending.js"></script>
+</body>
+</html>
